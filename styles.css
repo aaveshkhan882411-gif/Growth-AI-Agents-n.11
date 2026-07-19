@@ -1,0 +1,152 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-display: "Inter", system-ui, -apple-system, "SF Pro Display", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "SF Pro Text", sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Deep matte black */
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.11 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.11 0 0);
+  --popover-foreground: oklch(1 0 0);
+  /* Electric neon-cyan accent */
+  --primary: oklch(0.86 0.18 175);
+  --primary-foreground: oklch(0.08 0 0);
+  --secondary: oklch(0.16 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.16 0 0);
+  /* Soft premium gray for body */
+  --muted-foreground: oklch(0.72 0.005 250);
+  --accent: oklch(0.18 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.86 0.18 175);
+  --gold: oklch(0.86 0.18 175);
+  --gold-soft: oklch(0.92 0.14 180);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  p {
+    color: var(--color-muted-foreground);
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility gold-gradient-text {
+  background: linear-gradient(135deg, oklch(0.94 0.13 180), oklch(0.78 0.2 170));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-border {
+  border: 1px solid oklch(0.86 0.18 175 / 40%);
+}
+
+@utility luxury-card {
+  background: linear-gradient(180deg, oklch(0.12 0 0), oklch(0.09 0 0));
+  border: 1px solid oklch(1 0 0 / 8%);
+  box-shadow:
+    0 30px 80px -40px oklch(0 0 0 / 90%),
+    inset 0 1px 0 oklch(1 0 0 / 4%);
+}
+
+@utility luxury-card-featured {
+  background: linear-gradient(180deg, oklch(0.14 0.04 175), oklch(0.09 0 0));
+  border: 1px solid oklch(0.86 0.18 175 / 45%);
+  box-shadow:
+    0 40px 100px -30px oklch(0.86 0.18 175 / 25%),
+    inset 0 1px 0 oklch(1 0 0 / 8%);
+}
+
+/* Scrolling logo marquee keyframes and classes */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* Hide any third-party widget branding that might leak through */
+[class*="bpFab"] > *:not(svg),
+[class*="bpHeader"] [class*="branding"],
+[class*="poweredBy"],
+a[href*="botpress.com"],
+a[href*="botpress.cloud"] {
+  display: none !important;
+}
